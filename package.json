@@ -1,0 +1,12 @@
+{
+  "name": "adivina-la-palabra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/ci-check.mjs",
+    "test:e2e": "playwright test --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,5 @@
+# Dependencies & test artifacts (CI installs these; never commit them)
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
