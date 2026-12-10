@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Adivina la Palabra">
+  <rect width="512" height="512" fill="#faf1de"/>
+  <rect x="62" y="82" width="388" height="348" rx="36" fill="#fffdf7" stroke="#20242a" stroke-width="14"/>
+  <rect x="100" y="196" width="96" height="96" rx="16" fill="#58b368" stroke="#20242a" stroke-width="12"/>
+  <rect x="208" y="196" width="96" height="96" rx="16" fill="#ffc53d" stroke="#20242a" stroke-width="12"/>
+  <rect x="316" y="196" width="96" height="96" rx="16" fill="#8f959e" stroke="#20242a" stroke-width="12"/>
+</svg>

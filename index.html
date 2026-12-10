@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="description" content="Juego de adivinar la palabra estilo Wordle en español" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf1de" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Adivina" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>Adivina la Palabra</title>
+    <!-- Fuentes autohospedadas en /fonts (ver @font-face en src/styles/main.css);
+         el fallback system-ui de los tokens se ve mientras llegan con swap. -->
+    <script>
+      // Fija el tema antes de pintar para evitar el destello del tema contrario.
+      (function () {
+        var theme = 'system';
+        try {
+          var saved = JSON.parse(localStorage.getItem('alp:settings') || '{}');
+          if (saved && (saved.theme === 'light' || saved.theme === 'dark' || saved.theme === 'system')) {
+            theme = saved.theme;
+          }
+        } catch (e) {
+          /* sin acceso a localStorage */
+        }
+        var prefersLight = false;
+        try {
+          prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        } catch (e) {
+          /* matchMedia no disponible */
+        }
+        var light = theme === 'light' || (theme === 'system' && prefersLight);
+        document.documentElement.dataset.tema = light ? 'light' : 'dark';
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', light ? '#faf1de' : '#17130e');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/adivina-la-palabra/assets/index-C5S-6AdN.js"></script>
+    <link rel="stylesheet" crossorigin href="/adivina-la-palabra/assets/index-H7NE_wkE.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Este juego necesita JavaScript para funcionar.</noscript>
+  </body>
+</html>
