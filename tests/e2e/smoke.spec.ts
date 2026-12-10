@@ -9,7 +9,7 @@ test.describe('smoke', () => {
   test('loads the game shell', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', (err) => pageErrors.push(String(err)));
-    await page.goto('/');
+    await page.goto('./');
     await expect(page).toHaveTitle(/Adivina la Palabra/);
     await expect(page.locator('#app')).not.toBeEmpty();
     const text = (await page.locator('body').innerText()).trim();
